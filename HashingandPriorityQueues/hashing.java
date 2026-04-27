@@ -24,12 +24,35 @@ public class hashing {
 
     }
 
+
+    //frequency of elements in an array using hashing
+    //example: nums = [1,2,2,3,3,3]
+    //output: {1=1, 2=2, 3=3} because 1 appears once, 2 appears twice and 3 appears three times
+
+  public static HashMap<Integer, Integer> frequency(int[] nums){
+        HashMap<Integer, Integer> map = new HashMap<>();
+        for(int i = 0; i < nums.length; i++){
+            if(map.containsKey(nums[i])){
+                map.put(nums[i], map.get(nums[i]) + 1);
+            }else{
+                map.put(nums[i], 1);
+            }
+        }
+        return map;
+    }
+
+
     public static void main(String[] args){
         int[] nums = {2,7,11,15};
         int target = 9;
         int[] result = twoSum(nums, target);
         System.out.println("the indices of the two numbers are: [" + result[0] + "," + result[1] + "]");
 
+        int[] nums2 = {1,2,2,3,3,3};
+        HashMap<Integer, Integer> freq = frequency(nums2);
+        System.out.println("the frequency of elements in the array is: " + freq);
     }
+
+    
     
 }
