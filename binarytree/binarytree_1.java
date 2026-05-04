@@ -1,36 +1,63 @@
 package Dsa.binarytree;
 
-class Node{
+
+import java.util.*;
+
+public class binarytree_1 {
+
+    static class TreeNode{
     int data;
-    Node left;
-    Node right;
-    Node(int data){
+    TreeNode left;
+    TreeNode right;
+    TreeNode(int data){
         this.data = data;
         this.left = null;
         this.right = null;
     }
+
+
 }
 
-public class binarytree_1 {
-
-    //get hight of the binary tree
-
-    public static int height(Node root){
-        if(root == null){
-            return 0;
-        }
-        int leftHeight = height(root.left);
-        int rightHeight = height(root.right);
-        return Math.max(leftHeight, rightHeight) + 1;
+//function to crealulate height of tree
+static int height(TreeNode root){
+    if(root == null){
+return 0;
     }
 
-    public static void main(String[] args){
-        Node root = new Node(1);
-        root.left = new Node(2);
-        root.right = new Node(3);
-        root.left.left = new Node(4);
-        root.left.right = new Node(5);
-        System.out.println("the height of the binary tree is: " + height(root));
-    }
+    int leftHeight = height(root.left);
+    int rightHeight = height(root.right);
+
+    return 1 + Math.max(leftHeight, rightHeight);
+}
+
+//helper function to insert nodes manually (sample tree)
+public static TreeNode createSampleTree(){
+       /*
+                 1
+                / \
+               2   3
+              / \
+             4   5
+        */
+
+        TreeNode root = new TreeNode(1);
+        root.left = new TreeNode(2);
+        root.right = new TreeNode(3);
+        root.left.left = new TreeNode(4);
+        root.left.right = new TreeNode(5);
+
+        return root;
+}
+
+//Binary Tree Traversal (Iterative DFS)
+
+
+//main method
+public static void main(String[] args){
+    TreeNode root = createSampleTree();
+    int height = height(root);
+
+    System.out.println("height of tree is: " + height);
+}
     
 }

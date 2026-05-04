@@ -12,6 +12,15 @@ class Node{
 
 public class linkedlist_1 {
 
+    class Node{
+        int data;
+        Node next;
+        Node(int data){
+            this.data = data;
+            this.next = null;
+        }
+    }
+
     //find node in the linked list
 
         public static boolean findNode(Node head, int key){

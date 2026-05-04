@@ -6,139 +6,108 @@ import java.util.Collections;
 
 public class arrau_1 {
 
-    //find max and min using arras.stream
-    public static void findMaxMin(){
+    //find maximum in array
+    public static int findMax(int[] arr){
 
-        int[] arr = {5, 2, 8, 1, 9};
-        int max = Arrays.stream(arr).max().orElse(Integer.MIN_VALUE);
-        System.out.println("the maximum element in the array is: " + max);
+        int max = arr[0];
 
-        int min = Arrays.stream(arr).min().orElse(Integer.MAX_VALUE);
-        System.out.println("the minimum element in the array is: " + min);
-    }
-
-
-    //find the sum of all elements in the array using arras.stream
-    public static void findSum(){
-        int[] arr = {5,2,8,1,9};
-        int sum = Arrays.stream(arr).sum();
-        System.out.println("the sum of all elements in the array is: " + sum);
-    }
-    
-
-    //find the average of all elements in the array using arras.stream
-    public static void findAverage(){
-        int[] arr = {5,2,8,1,9};
-        double average = Arrays.stream(arr).average().orElse(0);
-        System.out.ptintln("the average of all elements in the array is: " + average);
-
-    }
-
-    //find the count of all elements in the array using arras.stream
-    public static void findCount(){
-        int[] arr = {5,2,8,1,9};
-        long count = Arrays.stream(arr).count();
-        System.out.println("the count of all elements in the array is: " + count);
-    }
-
-    //find the distinct elements in the array using arras.stream
-    //distinct elements are the elements that appear only once in the array
-    public static void findDistinct(){
-        int[] arr = {5,2,8,1,9,5,2};
-        int[] distinct = Arrays.stream(arr).distinct().toArray();
-        System.out.println("the distinct elements in the array are;" + Arrays.toString(distinct));
-    }
-
-
-    //find the maximum and minimum element in the array using collections.max and collections.min
-    //we need to convert the array to a list first
-    //because collections.max and collections.min work with collections and not with arrays
-    public static void findMaxMinUsingCollections(){
-        int[] arr = {5,2,8,1,9};
-        Integer[] arr2 = Arrays.stream(arr).boxed().toArray(Integer[]::new);
-        //explain me above line of code
-        //Arrays.stream(arr) converts the array to a stream
-        //boxed() converts the int stream to an Integer stream
-        //toArray(Integer[]::new) converts the stream to an array of Integer
-        //we need to convert the int array to an Integer array because collections.max and collections.min work with collections and not with arrays
-
-        int max = Collections.max(Arrays.asList(arr2));
-        System.out.println("the maximum element in the array is: " + max);
-
-        int min = Collections.min(Arrays.asList(arr2));
-        System.out.println("the minimum element in the array is: " + min);
-
-    }
-
-
-    //find the maximum and minimum element in the array using for loop
-    public static void findMaxMinUsingForLoop(){
-        int[] arr = {5,2,8,1,9};
-        int max = Integer.MIN_VALUE;
-        int min = Integer.MAX_VALUE;
-        for(int i = 0; i < arr.length; i++){
-            if(arr[i] > max){
+        for(int i =1; i < arr.length; i++){
+            if(arr[i]> max){
                 max = arr[i];
             }
-            if(arr[i] < min){
-                min = arr[i];
+        }
+
+
+
+        return max;
+    }
+
+
+    //Moves all zeros to end
+    public static void moveZero(int[] arr){
+        int j = 0;  //postion for next non-zero element
+        for(int i = 0; i < arr.length; i++){
+            if(arr[i] != 0){
+                int temp = arr[i]; //swapping
+                arr[i] = arr[j];
+                arr[j] = temp;
+                j++;
+
+              
             }
         }
-        System.out.println("the maximum element in the array is : "  + max);
-        System.out.println("the minimum element in the aray is: " + min);
+
+        System.out.println("the array after moving all zeros to the end is:" + Arrays.toString(arr)); //toString converts array to string
     }
 
-    //find the maximim and min in the array using sorting
-    public static void findMaxMinUsingSorting(){
-        int[] arr = {5,2,8,1,9};
-        Arrays.sort (arr);
-        int max = arr[arr.length - 1];
-        int min = arr[0];
-        System.out.println("the maximum element in the array is: " + max);
-        System.out.println("the minimum element in the array is: " + min);
-    }
 
-    //Using Enhanced for loop to find max and min in the array
-    public static void findMaxMinUsingEnhancedForLoop(){
-        int[] arr = {5,2,8,1,9};
-        int max = Integer.MIN_VALUE;
-        int min = Integer.MAX_VALUE;
-        for(int num : arr){
-            if(num > max){
-                max = num;
-            }
-            if(num < min){
-                min = num;
-            }
+    //reverse an array 
+
+    public static void reverseArray(int[] arr){
+        int left = 0; //left pointer
+        int right = arr.length - 1; //right pointer
+
+        while(left < right){
+            int temp = arr[left] - 1;
+            arr[left] = arr[right];
+            arr[right] = temp;
+
+            left++;
+            right--;
         }
-        System.out.println("the maximum element in the array is: " + max);
-        System.out.println("the minimum element in the array is: " + min);
+
+        System.out.println("the reversed array is:" + Arrays.toString(arr));
     }
 
-    //using comparator to find max and min in the array
-    //we need to convert the array to a list first because comparator works with collections and not with arrays
-   //why comparator works with objects and not with primitive data types?\
-   //because comparator works with objects and not with primitive data types because comparator uses the compareTO Method which is defined in the Comparable interface and primitive data types do not implement the Comparable interface
-    public static void findMaxMinUsingComparator(){
-        int[] arr = {5,2,8,1,9};
-        Integer[] arr2 = Arrays.stream(arr).boxed().toArray(Integer[]::new);
-        int max = Arrays.stream(arr2).max(Integer::compareTo).orElse(Integer.MIN_VALUE);
-        int min = Arrays.stream(arr2).min(Integer::compareTo).orElse(Integer.MAX_VALUE);
 
-        System.out.println("the maximum element in the array is: " + max);
-        System.out.println("the minimum element in the array is: " + min);
+    //rotate array (right rotate by k)
 
+  public static void rotate(int[] arr, int k) {
+    int n = arr.length;
+    k = k % n; 
+
+    //example 
+
+    reversePart(arr, 0, n - 1);
+    reversePart(arr, 0, k - 1);
+    reversePart(arr, k, n - 1);
+}
+
+private static void reversePart(int[] arr, int start, int end) {
+    while (start < end) {
+        int temp = arr[start];
+        arr[start] = arr[end];
+        arr[end] = temp;
+        start++;
+        end--;
     }
+
+    System.out.println("the rotated array is:" + Arrays.toString(arr));
+}
+//explain me above with example
+// arr = [1,2,3,4,5,6] and k = 2 k = k % n k = 2%6 = 2
+//means we want to rotate the array to the right by 2 positions
+// so we first reverse the whole array [6,5,4,3,2,1]
+// then we reverse the first k elements [5,6,4,3,2,1]
+// then we reverse the remaining elements [5,6,1,2,3,4]
+
 
 
 
     public static void main(String[] args){
 
-        findMaxMin();
-        findSum();
-        findAverage();
-        findCount();
-        findDistinct();
+          int[] arr = {2, 0, 5, 0, 8, 1};
+
+          moveZero(arr);
+
+          reverseArray(arr);
+
+          rotate(arr, 2);
+
+          findMax(arr);
+
+
+
       
 
         

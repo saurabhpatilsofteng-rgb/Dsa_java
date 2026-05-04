@@ -2,26 +2,53 @@ package Dsa.string;
 
 public class string_1 {
 
-    //reverse a string
-    public static void main(String[] args){
-        String str = "hello world";
-        String rev = "";
-        for(int i = str.length() - 1; i >= 0; i--){
-            rev += str.charAt(i);
-        }
-        System.out.println("the reversed string is:" + rev);
+    //Reverse String
+    public static String reverse(String s) {
+    char[] arr = s.toCharArray();
+    int left = 0, right = arr.length - 1;
 
-        reverseString("hello world");
+    while (left < right) {
+        char temp = arr[left];
+        arr[left] = arr[right];
+        arr[right] = temp;
+        left++; right--;
+    }
+    return new String(arr);
+}
+
+
+//Reverse Words in String
+public static String reverseWords(String s) {
+    String[] words = s.trim().split("\\s+");
+    StringBuilder sb = new StringBuilder();
+
+    for (int i = words.length - 1; i >= 0; i--) {
+        sb.append(words[i]).append(" ");
+    }
+    return sb.toString().trim();
+}
+
+//Swap Even–Odd Characters
+public static String swapEvenOdd(String s) {
+    char[] arr = s.toCharArray();
+
+    for (int i = 0; i < arr.length - 1; i += 2) {
+        char temp = arr[i];
+        arr[i] = arr[i + 1];
+        arr[i + 1] = temp;
     }
 
-    //but you said string in java is immutable, so how can we reverse a string using concatenation?
-    //the above code is not efficient because it creates a new string every time we concatenate, so we can use StringBuilder to reverse a string
+    return new String(arr);
+}
 
+
+
+
+  
 
     //reverse a string using StringBuilder 
     public static String reverseString(String str){
-        StringBuilder sb = new StringBuilder(str); // stringBuilder is a mutable sequence of characters
-        return sb.reverse().toString(); //tosting converts stringBuilder to string
+        
     }
 
    
